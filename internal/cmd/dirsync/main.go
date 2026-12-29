@@ -1,4 +1,4 @@
-// Copyright Axis Communications AB.
+// Copyright 2023-2026 Axis Communications AB and others.
 //
 // For a full list of individual contributors, please see the commit history.
 //
@@ -14,6 +14,8 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+// Command dirsync mirrors a directory with rsync, deleting files in the
+// destination that are absent from the source.
 package main
 
 import (

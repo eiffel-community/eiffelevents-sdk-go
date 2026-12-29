@@ -1,4 +1,4 @@
-// Copyright Axis Communications AB.
+// Copyright 2021-2026 Axis Communications AB and others.
 //
 // For a full list of individual contributors, please see the commit history.
 //
@@ -14,6 +14,8 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+// Command editiongen generates a package of event aliases and constructors
+// for each supported Eiffel protocol edition.
 package main
 
 import (
@@ -83,7 +85,14 @@ func createEditionDefinitions(packageName string, outputRootDir string, eventVer
 		return err
 	}
 	ct := codetemplate.New(filepath.Join(outputDir, "events.go"))
-	if err := ct.ExpandTemplate(eventFileTemplate, events, template.FuncMap{}); err != nil {
+	data := struct {
+		Tag    string
+		Events []eventTypeInfo
+	}{
+		Tag:    editionTags[packageName],
+		Events: events,
+	}
+	if err := ct.ExpandTemplate(eventFileTemplate, data, template.FuncMap{}); err != nil {
 		return err
 	}
 	return ct.Close()
