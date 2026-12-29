@@ -1,4 +1,4 @@
-// Copyright Axis Communications AB.
+// Copyright 2021-2026 Axis Communications AB and others.
 //
 // For a full list of individual contributors, please see the commit history.
 //
@@ -14,6 +14,8 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+// Command roundtriptestgen generates round-trip tests from the Eiffel
+// protocol's example events.
 package main
 
 import (

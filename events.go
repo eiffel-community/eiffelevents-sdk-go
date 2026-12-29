@@ -1,4 +1,4 @@
-// Copyright Axis Communications AB.
+// Copyright 2021-2026 Axis Communications AB and others.
 //
 // For a full list of individual contributors, please see the commit history.
 //
@@ -14,6 +14,10 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+// Package eiffelevents provides Go types and constructors for Eiffel events.
+// Use [UnmarshalAny] to decode an event whose type and version are unknown.
+// To work with the event versions from a single protocol edition, import
+// the corresponding subpackage under editions instead.
 package eiffelevents
 
 // This file is just used as the natural place for go:generate directives
